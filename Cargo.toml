@@ -1,0 +1,17 @@
+[package]
+name = "nu_plugin_feeds"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A Nushell plugin that parses RSS feeds into structured data"
+
+[[bin]]
+name = "nu_plugin_feeds"
+path = "src/main.rs"
+
+[dependencies]
+nu-plugin = "0.113.0"
+nu-protocol = { version = "0.113.0", features = ["plugin"] }
+rss = "2.0"
+atom_syndication = "0.12"
+diligent-date-parser = "0.1"
