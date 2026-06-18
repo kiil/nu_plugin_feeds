@@ -3,7 +3,7 @@ name = "nu_plugin_feeds"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "A Nushell plugin that parses RSS feeds into structured data"
+description = "A Nushell plugin that parses RSS and Atom feeds into structured data"
 
 [[bin]]
 name = "nu_plugin_feeds"
