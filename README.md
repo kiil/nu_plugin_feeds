@@ -63,6 +63,18 @@ plugin add ./target/release/nu_plugin_feeds
 plugin use feeds
 ```
 
+### Rebuild after every Nushell upgrade
+
+A plugin binary only talks to the Nushell version it was built against — this
+one currently targets **0.115.0** (see `Cargo.toml`). After upgrading Nushell,
+rebuild and `plugin add` again.
+
+Skipping that fails in a way worth knowing about: `plugin list` keeps showing
+the plugin as `loaded`, because the registry caches its signatures, and the
+mismatch only surfaces when a command is actually called. Anything that wraps
+`from rss` in a `try` or `do --ignore-errors` will therefore go quietly empty
+rather than report an error.
+
 ## Usage
 
 ```nu
