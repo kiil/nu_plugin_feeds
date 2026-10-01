@@ -10,8 +10,8 @@ name = "nu_plugin_feeds"
 path = "src/main.rs"
 
 [dependencies]
-nu-plugin = "0.115.0"
-nu-protocol = { version = "0.115.0", features = ["plugin"] }
+nu-plugin = "0.116.0"
+nu-protocol = { version = "0.116.0", features = ["plugin"] }
 rss = "2.0"
 atom_syndication = "0.12"
 diligent-date-parser = "0.1"

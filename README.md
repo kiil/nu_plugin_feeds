@@ -66,7 +66,7 @@ plugin use feeds
 ### Rebuild after every Nushell upgrade
 
 A plugin binary only talks to the Nushell version it was built against — this
-one currently targets **0.115.0** (see `Cargo.toml`). After upgrading Nushell,
+one currently targets **0.116.0** (see `Cargo.toml`). After upgrading Nushell,
 rebuild and `plugin add` again.
 
 Skipping that fails in a way worth knowing about: `plugin list` keeps showing
