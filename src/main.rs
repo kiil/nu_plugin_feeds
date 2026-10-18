@@ -230,6 +230,20 @@ fn item_to_value(item: Item, span: Span) -> Value {
             "pub_date" => opt_date(item.pub_date, span),
             "guid" => opt_string(item.guid.map(|g| g.value), span),
             "categories" => Value::list(categories, span),
+            "enclosure" => match item.enclosure {
+                Some(e) => Value::record(
+                    record! {
+                        "url" => Value::string(e.url, span),
+                        "type" => Value::string(e.mime_type, span),
+                        "length" => match e.length.parse::<i64>() {
+                            Ok(n) => Value::filesize(n, span),
+                            Err(_) => Value::string(e.length, span),
+                        },
+                    },
+                    span,
+                ),
+                None => Value::nothing(span),
+            },
         },
         span,
     )

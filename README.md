@@ -27,7 +27,8 @@ Takes RSS XML as a string on the pipeline and returns a record:
 | `items`           | table  | one row per feed item          |
 
 Each row in `items` has: `title`, `link`, `description`, `author`,
-`pub_date` (date), `guid`, `categories`.
+`pub_date` (date), `guid`, `categories`, `enclosure` (`{url, type, length}`
+or `null` — the audio/video file of a podcast episode).
 
 `pub_date` and `last_build_date` are parsed into real Nushell date values, so
 they sort and filter as dates. If a feed uses a date format that cannot be
