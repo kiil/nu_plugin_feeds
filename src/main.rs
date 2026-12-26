@@ -1,6 +1,6 @@
 use nu_plugin::{serve_plugin, EngineInterface, EvaluatedCall, MsgPackSerializer, Plugin, PluginCommand};
 use nu_protocol::{
-    record, Category, Example, LabeledError, PipelineData, Signature, Span, Type, Value,
+    record, Category, Example, IntoValue, LabeledError, PipelineData, Signature, Span, Type, Value,
 };
 use rss::{Channel, Item};
 use atom_syndication::{Entry, Feed, Link, Person};
@@ -137,7 +137,7 @@ fn feed_to_value(feed: Feed, span: Span) -> Value {
         record! {
             "title" => Value::string(feed.title.value, span),
             "id" => Value::string(feed.id, span),
-            "updated" => Value::date(feed.updated, span),
+            "updated" => feed.updated.into_value(span),
             "subtitle" => opt_string(feed.subtitle.map(|t| t.value), span),
             "generator" => opt_string(feed.generator.map(|g| g.value), span),
             "links" => links_to_value(feed.links, span),
@@ -156,7 +156,7 @@ fn entry_to_value(entry: Entry, span: Span) -> Value {
         .collect();
 
     let published = match entry.published {
-        Some(dt) => Value::date(dt, span),
+        Some(dt) => dt.into_value(span),
         None => Value::nothing(span),
     };
 
@@ -164,7 +164,7 @@ fn entry_to_value(entry: Entry, span: Span) -> Value {
         record! {
             "title" => Value::string(entry.title.value, span),
             "id" => Value::string(entry.id, span),
-            "updated" => Value::date(entry.updated, span),
+            "updated" => entry.updated.into_value(span),
             "published" => published,
             "summary" => opt_string(entry.summary.map(|t| t.value), span),
             "content" => opt_string(entry.content.and_then(|c| c.value), span),
@@ -262,7 +262,7 @@ fn opt_string(value: Option<String>, span: Span) -> Value {
 fn opt_date(value: Option<String>, span: Span) -> Value {
     match value {
         Some(s) => match diligent_date_parser::parse_date(&s) {
-            Some(dt) => Value::date(dt, span),
+            Some(dt) => dt.into_value(span),
             None => Value::string(s, span),
         },
         None => Value::nothing(span),
